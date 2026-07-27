@@ -2,26 +2,29 @@ import React, { useState } from 'react'
 import { IoMdCloseCircle } from 'react-icons/io';
 import { TbMaximize } from 'react-icons/tb';
 
-export default function MediaView({divRef,setIframe,iframe,url}) {
+export default function MediaView({divRef, setIframe, iframe, url}) {
   const [visible,setVisible]=useState(true);
-  console.log(url.split("."));
-  const typecheck=url.split(".");
-  const itemlength=typecheck.length;
+  
+  if (!url) return null;
+  
+  const typecheck = url.split(".");
+  const extension = typecheck[typecheck.length - 1]?.toLowerCase();
+  
+  // List of common image extensions
+  const isImage = ["jpg", "jpeg", "png", "gif", "webp", "svg"].includes(extension);
 
-      const enterFullscreen = () => {
-        if (divRef.current) {
-          if (divRef.current.requestFullscreen) {
-            divRef.current.requestFullscreen();
-          } else if (divRef.current.webkitRequestFullscreen) {
-            divRef.current.webkitRequestFullscreen();
-          } else if (divRef.current.msRequestFullscreen) {
-            divRef.current.msRequestFullscreen();
-          }
-        }
-      };
-    if (typecheck[itemlength-1] ==="jpg" || typecheck[itemlength-1] ==="png"){
-      setIframe(false);
+  const enterFullscreen = () => {
+    if (divRef.current) {
+      if (divRef.current.requestFullscreen) {
+        divRef.current.requestFullscreen();
+      } else if (divRef.current.webkitRequestFullscreen) {
+        divRef.current.webkitRequestFullscreen();
+      } else if (divRef.current.msRequestFullscreen) {
+        divRef.current.msRequestFullscreen();
+      }
     }
+  };
+
   return (
     <>
     {visible &&
@@ -50,15 +53,16 @@ export default function MediaView({divRef,setIframe,iframe,url}) {
           >
             <TbMaximize />
           </span>
-          <span className="absolute top-4 right-8 cursor-pointer" onClick={() => {setVisible(!visible);}}>
+          <span className="absolute top-4 right-8 cursor-pointer" onClick={() => {setVisible(false);}}>
             <IoMdCloseCircle />
           </span>
           <div style={{height:"100%", width:"100%", display:"flex", justifyContent:"center", alignItems:"center" }}>
          
-          {!iframe ? (
+          {isImage ? (
             <img src={url} height="70%" width="50%" alt="Preview" />
-      ):<iframe src={url} height="100vh" width="50vw"title="Preview" style={{overflow:"hidden", scrollbarWidth:"none"}}></iframe>
-          }
+          ) : (
+             <iframe src={url} title="Preview" style={{overflow:"hidden", scrollbarWidth:"none", width: "100%", height: "70vh"}}></iframe>
+          )}
           </div>
         </div>}
         </>
