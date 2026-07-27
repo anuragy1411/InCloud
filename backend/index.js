@@ -6,8 +6,6 @@ const fileupload=require("express-fileupload");
 const app=express();
 
 // PORT find kro 
-
-
 const PORT=process.env.PORT || 3000;
 
 //midlleware add krna hai  
