@@ -1,8 +1,8 @@
 const cloudinary=require("cloudinary").v2;
 exports.cloudinaryConnect=()=>{
-    const CLOUD_NAME="dfstpdwih"
-    const API_KEY="364194326781857"
-    const API_SECRET="aSqjWfNPVpkq4TFpKwECHUlAA84"
+    const CLOUD_NAME=process.env.CLOUD_NAME;
+    const API_KEY=process.env.API_KEY;
+    const API_SECRET=process.env.API_SECRET;
     try{
         cloudinary.config({
             cloud_name:CLOUD_NAME,

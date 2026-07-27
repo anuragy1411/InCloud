@@ -51,7 +51,7 @@ function reducer(state, action) {
 }
 
 export default function AuthProvider({ children }) {
-  const API_BASE_URL = "https://incloud-backend.vercel.app/";
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const [{ user, isAuthenticated, loading, error, value, trashData, favoriteData,linksData }, dispatch] = useReducer(reducer, initialState);
 

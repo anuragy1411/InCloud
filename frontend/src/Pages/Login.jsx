@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../Context/useAuth';
  function Login() {
-  const API_BASE_URL="https://incloud-backend.vercel.app/"
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
   const {login}=useAuth();
   const [data,setdata]=useState({});
   const [formData, setFormData] = useState({
